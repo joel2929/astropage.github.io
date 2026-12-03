@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 const links = [
-  { label: 'Email', href: 'mailto:hello@joelmarte.com', icon: '↗' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/joel-marte/', icon: '↗' },
   { label: 'GitHub', href: 'https://github.com/joel2929', icon: '↗' },
 ];
@@ -10,7 +9,7 @@ const links = [
 <BaseLayout title="Joel Marte — Personal site" description="A little corner of the internet belonging to Joel Marte.">
   <div class="page-shell">
     <header class="topbar">
-      <a class="wordmark" href="#top" aria-label="Joel Marte home"><span class="mark">jm</span><span>Joel Marte</span></a>
+      <a class="wordmark" href="#top" aria-label="Joel Marte home"><span class="mark">jm</span><span></span></a>
       <nav aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#work">Work</a>
@@ -69,7 +68,7 @@ const links = [
     </main>
 
     <footer>
-      <a class="wordmark" href="#top"><span class="mark">jm</span><span>Joel Marte</span></a>
+      <a class="wordmark" href="#top"><span class="mark">jm</span><span></span></a>
       <p class="mono">Made with curiosity <span class="footer-star">✳</span></p>
       <div class="socials">{links.map((link) => <a href={link.href} target={link.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">{link.label} <span>{link.icon}</span></a>)}</div>
       <span class="copyright mono">© {new Date().getFullYear()} Joel Marte</span>
