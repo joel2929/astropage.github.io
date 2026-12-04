@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteSidebar from '../components/SiteSidebar.astro';
 
 const base = import.meta.env.BASE_URL;
 const quotes = [
@@ -49,6 +50,7 @@ const quotes = [
   title="Favorite quotes — Joel Marte"
   description="Favorite quotes and reminders collected by Joel Marte."
 >
+  <SiteSidebar />
   <div class="quotes-page-shell">
     <header class="quotes-topbar">
       <a class="wordmark" href={`${base}#top`} aria-label="Joel Marte home"><span class="mark">jm</span><span>Joel Marte</span></a>

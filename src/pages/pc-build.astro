@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteSidebar from '../components/SiteSidebar.astro';
 
 const base = import.meta.env.BASE_URL;
 const configurations = [
@@ -30,6 +31,7 @@ const hardware = [
   title="My First PC Build — Joel Marte"
   description="Photos and notes from Joel Marte’s first small form factor PC build and airflow experiments."
 >
+  <SiteSidebar />
   <div class="pc-page-shell">
     <header class="pc-topbar">
       <a class="wordmark" href={`${base}#top`} aria-label="Joel Marte home"><span class="mark">jm</span><span>Joel Marte</span></a>
