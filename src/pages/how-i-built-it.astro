@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteSidebar from '../components/SiteSidebar.astro';
+
+const base = import.meta.env.BASE_URL;
+const steps = [
+  {
+    number: '01',
+    label: 'The address',
+    title: 'I started with a domain name.',
+    body: 'I bought joelmarte.com through Cloudflare so the site could have a permanent home and a simple, memorable address. Cloudflare also became the place where I manage the domain and its DNS settings.',
+    detail: 'Cloudflare · Domain registration · DNS',
+  },
+  {
+    number: '02',
+    label: 'The workspace',
+    title: 'VS Code became the studio.',
+    body: 'I used VS Code as the main workspace: editing Astro components, organizing images, checking the local site, and making small visual changes while the site was running locally.',
+    detail: 'VS Code · Local development · Browser preview',
+  },
+  {
+    number: '03',
+    label: 'The foundation',
+    title: 'Astro kept the site focused.',
+    body: 'I chose Astro for a lightweight, content-first site. Each page is an Astro component, shared layout and theme behavior live in reusable pieces, and the final result can be built as a fast static site.',
+    detail: 'Astro · Components · Static output',
+  },
+  {
+    number: '04',
+    label: 'The history',
+    title: 'The old site became the starting point.',
+    body: 'I wanted the new version to keep the personality of my previous website. I used that earlier experience as a reference while reshaping the layout, bringing back a persistent navigation rail, and turning familiar interests into project pages.',
+    detail: 'Reference design · Iteration · Personal details',
+  },
+  {
+    number: '05',
+    label: 'The collaborator',
+    title: 'Codex helped turn ideas into iterations.',
+    body: 'I used Codex to work through the implementation: adjusting layout and spacing, translating design references into CSS, troubleshooting responsive behavior, and refining the navigation across desktop and mobile.',
+    detail: 'Codex · Pairing · Design iteration',
+  },
+  {
+    number: '06',
+    label: 'The history of changes',
+    title: 'Git made every experiment reversible.',
+    body: 'I used Git to track the work as it changed. That made it easier to compare versions, keep experiments organized, and return to a stable point when a visual direction needed another pass.',
+    detail: 'Git · Commits · Version history',
+  },
+  {
+    number: '07',
+    label: 'The public version',
+    title: 'GitHub Pages turned the repo into a website.',
+    body: 'The finished Astro project is built into static files and published through GitHub Pages. The custom domain points to that hosted site through the DNS records configured in Cloudflare.',
+    detail: 'GitHub · GitHub Pages · Cloudflare DNS',
+  },
+];
+---
+
+<BaseLayout title="How I built this site — Joel Marte" description="A behind-the-scenes look at how Joel Marte built joelmarte.com with Astro, GitHub Pages, Cloudflare, VS Code, Git, and Codex.">
+  <SiteSidebar />
+  <div class="build-page-shell">
+    <main class="build-article">
+      <a class="build-back mono" href={`${base}#work`}>← &nbsp;Back to projects</a>
+      <header class="build-heading">
+        <p class="mono build-kicker"><span class="build-dot"></span> Behind the site <span>/</span> A build log</p>
+        <h1 class="serif">How I built<br /><em>this website.</em></h1>
+        <p class="build-lede">A tour through the tools, decisions, and small iterations behind joelmarte.com.</p>
+      </header>
+
+      <section class="build-intro" aria-label="Project summary">
+        <p class="mono">The short version</p>
+        <p>I wanted a personal site that felt like mine, loaded quickly, and could keep changing. The path from a domain name to this page was a mix of infrastructure, design, code, and a lot of trying things to see what felt right.</p>
+      </section>
+
+      <section class="build-timeline" aria-label="How the site was built">
+        {steps.map((step) => (
+          <article class="build-step">
+            <div class="build-step-meta"><span class="build-number mono">{step.number}</span><span class="mono">{step.label}</span></div>
+            <div class="build-step-copy">
+              <h2 class="serif">{step.title}</h2>
+              <p>{step.body}</p>
+              <p class="build-detail mono">{step.detail}</p>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section class="build-notes">
+        <p class="mono">What I learned</p>
+        <h2 class="serif">A website is never really finished.</h2>
+        <p>The first version gave me a place to start. The rest came from paying attention: to how the navigation felt, how a page behaved on a small screen, and whether the details still felt personal. That process is part of the site too.</p>
+      </section>
+    </main>
+    <footer class="build-footer"><a href={`${base}#work`}>← Back to the home page</a><span class="mono">Joel Marte · © {new Date().getFullYear()}</span></footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .build-page-shell{max-width:1440px;margin:auto;padding:0 7.2%}.build-article{max-width:920px;margin:0 auto;padding:55px 0 82px}.build-back{display:inline-block;color:var(--muted);text-decoration:none;margin-bottom:58px}.build-heading{max-width:760px;margin-bottom:58px}.build-kicker{display:flex;align-items:center;gap:10px;color:var(--muted)}.build-kicker span:last-child{color:var(--slash)}.build-dot{width:7px;height:7px;background:var(--dot);border-radius:50%;box-shadow:0 0 0 4px var(--dot-shadow)}.build-heading h1{font-size:clamp(3.5rem,8vw,6.6rem);line-height:.98;letter-spacing:-.06em;font-weight:500;margin:25px 0 22px}.build-heading h1 em{color:var(--accent);font-style:italic}.build-lede{max-width:620px;color:var(--body-copy);font-size:1.05rem;line-height:1.8;margin:0}.build-intro{display:grid;grid-template-columns:21% 1fr;gap:4%;border-top:1px solid var(--line);padding:34px 0 62px}.build-intro>p:first-child{color:var(--section-label);margin:0}.build-intro>p:last-child{max-width:610px;color:var(--body-copy);line-height:1.8;margin:0}.build-timeline{border-top:1px solid var(--line)}.build-step{display:grid;grid-template-columns:21% 1fr;gap:4%;padding:42px 0;border-bottom:1px solid var(--line)}.build-step-meta{display:flex;gap:13px;align-items:flex-start;color:var(--section-label)}.build-number{color:var(--number)}.build-step-copy h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.04em;font-weight:500;margin:0 0 17px}.build-step-copy p{max-width:620px;color:var(--body-copy);line-height:1.8;margin:0}.build-detail{color:var(--accent)!important;margin-top:20px!important}.build-notes{max-width:680px;padding:74px 0 20px}.build-notes>p:first-child{color:var(--section-label)}.build-notes h2{font-size:clamp(2.4rem,5vw,4rem);line-height:1.08;letter-spacing:-.04em;font-weight:500;margin:17px 0}.build-notes>p:last-child{color:var(--body-copy);line-height:1.8}.build-footer{min-height:92px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-size:.76rem}.build-footer a{color:var(--nav-link);text-decoration:none}
+  @media(min-width:761px){.build-page-shell{width:min(calc(100% - var(--site-sidebar-width)),1440px);max-width:none;margin-left:var(--site-sidebar-width);margin-right:0;padding-left:7.2%;padding-right:7.2%}}
+  @media(max-width:760px){.build-page-shell{padding:0 6%}.build-article{padding:40px 0 60px}.build-back{margin-bottom:43px}.build-intro,.build-step{grid-template-columns:1fr;gap:18px}.build-step{padding:34px 0}.build-step-meta{gap:11px}.build-footer{padding:20px 0;align-items:flex-start;flex-direction:column;justify-content:center}}
+</style>
