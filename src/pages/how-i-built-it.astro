@@ -54,6 +54,42 @@ const steps = [
     detail: 'GitHub · GitHub Pages · Cloudflare DNS',
   },
 ];
+
+const comparisons = [
+  {
+    platform: 'This site',
+    price: '$11 / year',
+    difference: '—',
+    hosting: 'GitHub Pages · included',
+    knowledge: 'Some technical knowledge',
+    note: 'Domain registration only; hosting is free.',
+    current: true,
+  },
+  {
+    platform: 'Squarespace',
+    price: '$192 / year',
+    difference: '+$181 / year',
+    hosting: 'Included in subscription',
+    knowledge: 'Low',
+    note: 'Based on a typical $16/month annual-billing entry plan.',
+  },
+  {
+    platform: 'WordPress.com',
+    price: '$48 / year',
+    difference: '+$37 / year',
+    hosting: 'Included in subscription',
+    knowledge: 'Low to moderate',
+    note: 'Hosted WordPress.com Personal plan; self-hosted WordPress costs vary.',
+  },
+  {
+    platform: 'IONOS',
+    price: '$72 first year · $144 renewal',
+    difference: '+$61 first year · +$133 renewal',
+    hosting: 'Included in subscription',
+    knowledge: 'Low',
+    note: 'Based on a typical $6/month introductory rate, renewing at $12/month.',
+  },
+];
 ---
 
 <BaseLayout title="How I built this site — Joel Marte" description="A behind-the-scenes look at how Joel Marte built joelmarte.com with Astro, GitHub Pages, Cloudflare, VS Code, Git, and Codex.">
@@ -69,7 +105,45 @@ const steps = [
 
       <section class="build-intro" aria-label="Project summary">
         <p class="mono">The short version</p>
-        <p>I wanted a personal site that felt like mine, loaded quickly, and could keep changing. The path from a domain name to this page was a mix of infrastructure, design, code, and a lot of trying things to see what felt right.</p>
+        <p>I wanted a low cost personal site that felt like mine, loaded quickly, and could keep changing. The path from a domain name to this page was a mix of infrastructure, design, code, and a lot of trying things to see what felt right.</p>
+      </section>
+
+      <section class="build-comparison" aria-labelledby="cost-comparison-title">
+        <div class="build-comparison-heading">
+          <p class="mono">The cost comparison</p>
+          <h2 id="cost-comparison-title" class="serif">What the trade-off looks like.</h2>
+          <p>My setup keeps the recurring cost close to the price of the domain. Website builders cost more each year, but they bundle hosting and reduce the amount of technical work needed to keep a site online.</p>
+        </div>
+        <div class="build-table-wrap">
+          <table class="build-comparison-table">
+            <caption>Approximate annual cost and maintenance comparison</caption>
+            <thead>
+              <tr>
+                <th scope="col">Platform</th>
+                <th scope="col">Price / year</th>
+                <th scope="col">Difference</th>
+                <th scope="col">Hosting subscription</th>
+                <th scope="col">Technical knowledge</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparisons.map((comparison) => (
+                <tr class:list={{ 'is-current': comparison.current }}>
+                  <th scope="row">
+                    <span class="build-platform">{comparison.platform}</span>
+                    {comparison.current && <span class="build-current mono">My setup</span>}
+                    <span class="build-table-note">{comparison.note}</span>
+                  </th>
+                  <td data-label="Price / year">{comparison.price}</td>
+                  <td data-label="Difference" class:list={{ 'build-difference': !comparison.current }}>{comparison.difference}</td>
+                  <td data-label="Hosting subscription">{comparison.hosting}</td>
+                  <td data-label="Technical knowledge">{comparison.knowledge}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="build-comparison-footnote mono">Approximate USD pricing · annual billing · December 2026 · prices and introductory offers can change</p>
       </section>
 
       <section class="build-timeline" aria-label="How the site was built">
@@ -97,6 +171,7 @@ const steps = [
 
 <style>
   .build-page-shell{max-width:1440px;margin:auto;padding:0 7.2%}.build-article{max-width:920px;margin:0 auto;padding:55px 0 82px}.build-back{display:inline-block;color:var(--muted);text-decoration:none;margin-bottom:58px}.build-heading{max-width:760px;margin-bottom:58px}.build-kicker{display:flex;align-items:center;gap:10px;color:var(--muted)}.build-kicker span:last-child{color:var(--slash)}.build-dot{width:7px;height:7px;background:var(--dot);border-radius:50%;box-shadow:0 0 0 4px var(--dot-shadow)}.build-heading h1{font-size:clamp(3.5rem,8vw,6.6rem);line-height:.98;letter-spacing:-.06em;font-weight:500;margin:25px 0 22px}.build-heading h1 em{color:var(--accent);font-style:italic}.build-lede{max-width:620px;color:var(--body-copy);font-size:1.05rem;line-height:1.8;margin:0}.build-intro{display:grid;grid-template-columns:21% 1fr;gap:4%;border-top:1px solid var(--line);padding:34px 0 62px}.build-intro>p:first-child{color:var(--section-label);margin:0}.build-intro>p:last-child{max-width:610px;color:var(--body-copy);line-height:1.8;margin:0}.build-timeline{border-top:1px solid var(--line)}.build-step{display:grid;grid-template-columns:21% 1fr;gap:4%;padding:42px 0;border-bottom:1px solid var(--line)}.build-step-meta{display:flex;gap:13px;align-items:flex-start;color:var(--section-label)}.build-number{color:var(--number)}.build-step-copy h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.04em;font-weight:500;margin:0 0 17px}.build-step-copy p{max-width:620px;color:var(--body-copy);line-height:1.8;margin:0}.build-detail{color:var(--accent)!important;margin-top:20px!important}.build-notes{max-width:680px;padding:74px 0 20px}.build-notes>p:first-child{color:var(--section-label)}.build-notes h2{font-size:clamp(2.4rem,5vw,4rem);line-height:1.08;letter-spacing:-.04em;font-weight:500;margin:17px 0}.build-notes>p:last-child{color:var(--body-copy);line-height:1.8}.build-footer{min-height:92px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-size:.76rem}.build-footer a{color:var(--nav-link);text-decoration:none}
+  .build-comparison{border-top:1px solid var(--line);padding:38px 0 62px}.build-comparison-heading{display:grid;grid-template-columns:21% 1fr;column-gap:4%;row-gap:14px;margin-bottom:34px}.build-comparison-heading>p:first-child{grid-row:span 2;color:var(--section-label);margin:0}.build-comparison-heading h2{font-size:clamp(2.2rem,4.5vw,3.5rem);line-height:1.08;letter-spacing:-.04em;font-weight:500;margin:0}.build-comparison-heading>p:last-child{max-width:620px;color:var(--body-copy);line-height:1.8;margin:0}.build-table-wrap{overflow-x:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.build-comparison-table{width:100%;min-width:760px;border-collapse:collapse;text-align:left;color:var(--body-copy);font-size:.83rem}.build-comparison-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.build-comparison-table th,.build-comparison-table td{padding:20px 14px 20px 0;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.55}.build-comparison-table thead th{padding-top:17px;padding-bottom:17px;color:var(--section-label);font:500 .65rem 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}.build-comparison-table tbody tr:last-child th,.build-comparison-table tbody tr:last-child td{border-bottom:0}.build-comparison-table th:first-child{width:22%;color:var(--ink);font-weight:500}.build-platform{display:block}.build-current{display:inline-block;color:var(--accent);margin-top:7px;font-size:.58rem}.build-table-note{display:block;margin-top:9px;color:var(--muted);font-size:.72rem;font-weight:400;line-height:1.45}.build-comparison-table .is-current{background:color-mix(in srgb,var(--accent) 5%,transparent)}.build-comparison-table .is-current th:first-child{padding-left:12px}.build-comparison-table .is-current td:last-child{padding-right:12px}.build-difference{color:var(--accent);font-weight:500}.build-comparison-footnote{color:var(--muted);margin:18px 0 0;font-size:.58rem}
   @media(min-width:761px){.build-page-shell{width:min(calc(100% - var(--site-sidebar-width)),1440px);max-width:none;margin-left:var(--site-sidebar-width);margin-right:0;padding-left:7.2%;padding-right:7.2%}}
-  @media(max-width:760px){.build-page-shell{padding:0 6%}.build-article{padding:40px 0 60px}.build-back{margin-bottom:43px}.build-intro,.build-step{grid-template-columns:1fr;gap:18px}.build-step{padding:34px 0}.build-step-meta{gap:11px}.build-footer{padding:20px 0;align-items:flex-start;flex-direction:column;justify-content:center}}
+  @media(max-width:760px){.build-page-shell{padding:0 6%}.build-article{padding:40px 0 60px}.build-back{margin-bottom:43px}.build-intro,.build-step,.build-comparison-heading{grid-template-columns:1fr;gap:18px}.build-step{padding:34px 0}.build-step-meta{gap:11px}.build-comparison{padding:34px 0 50px}.build-comparison-heading>p:first-child{grid-row:auto}.build-table-wrap{margin-right:-6vw}.build-comparison-footnote{line-height:1.6}.build-footer{padding:20px 0;align-items:flex-start;flex-direction:column;justify-content:center}}
 </style>
